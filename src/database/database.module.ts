@@ -1,0 +1,16 @@
+import { Global, Module } from '@nestjs/common';
+import { CONFIG, loadConfig } from '../common/config';
+import { DatabaseService } from './database.service';
+
+@Global()
+@Module({
+  providers: [
+    {
+      provide: CONFIG,
+      useFactory: () => loadConfig(),
+    },
+    DatabaseService,
+  ],
+  exports: [CONFIG, DatabaseService],
+})
+export class DatabaseModule {}
